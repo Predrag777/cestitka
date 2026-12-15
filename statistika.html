@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#12163a">
+<title>Statistika čestitke</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --page:#12163a;--surface-1:#1d2350;--surface-2:#252c5e;
+  --text-primary:#fff7ee;--text-secondary:#a9aed6;
+  --grid:#343b70;--axis:#4a5290;--border:rgba(255,255,255,.08);
+  --series-1:#ff5d82; /* validated on --surface-1 (dark): band, chroma, contrast pass */
+  --gold:#ffcf5c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--page);color:var(--text-primary)}
+body{font:16px/1.45 Fredoka,system-ui,-apple-system,"Segoe UI",sans-serif;padding:max(16px,env(safe-area-inset-top)) 16px 40px;-webkit-text-size-adjust:100%}
+main{max-width:980px;margin:0 auto;display:grid;gap:16px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px;padding:4px 2px 2px}
+h1{font:400 clamp(28px,7vw,40px)/1.2 Pacifico,cursive;margin:0;color:var(--gold)}
+.sub{color:var(--text-secondary);font-size:14px;margin:2px 0 0}
+.bar-actions{display:flex;align-items:center;gap:10px}
+button{font:600 16px Fredoka,system-ui,sans-serif;border:0;border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer;background:var(--series-1);color:#fff;box-shadow:0 4px 0 #c23a5c;touch-action:manipulation}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #c23a5c}
+button:focus-visible,.col:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:20px;padding:16px 18px}
+.card h2{font:600 17px/1.3 Fredoka,sans-serif;margin:0 0 2px}
+.card .note{color:var(--text-secondary);font-size:14px;margin:0}
+#data{transition:opacity .25s}
+#data.loading{opacity:.55}
+.msg{background:#4a1f3a;border:1px solid #ff5d8255;border-radius:14px;padding:10px 14px;font-size:15px}
+.msg[hidden]{display:none}
+
+/* KPI row */
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:var(--surface-1);border:1px solid var(--border);border-radius:20px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.kpi .lbl{color:var(--text-secondary);font-size:15px;font-weight:500}
+.kpi .val{font-weight:600;font-size:clamp(34px,9vw,44px);line-height:1.1}
+.kpi.main .val{font-size:clamp(46px,13vw,64px)}
+.kpi .ctx{color:var(--text-secondary);font-size:14px;line-height:1.3}
+.kpi .ico{font-size:20px;margin-right:6px}
+
+/* funnel: ranked bars on one baseline, one hue */
+.funnel{display:grid;gap:12px;margin-top:12px}
+.frow{display:grid;grid-template-columns:minmax(120px,190px) 1fr;align-items:center;gap:6px 14px}
+.frow .name{font-size:15px}
+.frow .track{display:flex;align-items:center;gap:8px;min-width:0}
+.frow .fill{height:14px;background:var(--series-1);border-radius:0 4px 4px 0;min-width:0;transition:width .5s}
+.frow .fill.zero{width:0!important}
+.frow .num{font-weight:600;font-size:15px;white-space:nowrap}
+@media (max-width:480px){.frow{grid-template-columns:1fr}.frow .name{font-size:14px;color:var(--text-secondary)}}
+
+/* daily small multiples */
+.multi{display:grid;gap:14px;margin-top:12px}
+@media (min-width:900px){.multi{grid-template-columns:repeat(3,1fr)}}
+.chart{background:var(--surface-2);border-radius:16px;padding:12px 12px 8px;min-width:0}
+.chart .ch{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:16px}
+.chart .ch b{font-weight:600;font-size:15px}
+.chart .ch span{color:var(--text-secondary);font-size:13px}
+.plot{position:relative;display:grid;grid-template-columns:auto 1fr;gap:6px}
+.yax{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;height:120px;color:var(--text-secondary);font-size:12px;font-variant-numeric:tabular-nums;line-height:1;padding:0 0 0 0}
+.yax span{transform:translateY(-50%)}.yax span:last-child{transform:translateY(50%)}
+.cols{position:relative;height:120px;display:flex;align-items:flex-end;border-bottom:1px solid var(--axis)}
+.cols::before{content:'';position:absolute;left:0;right:0;top:0;border-top:1px solid var(--grid)}
+.cols::after{content:'';position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--grid)}
+.col{position:relative;flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;cursor:default;outline:none;z-index:1}
+.col i{display:block;width:min(24px,62%);background:var(--series-1);border-radius:4px 4px 0 0;transition:height .5s}
+.col:hover i,.col.act i{filter:brightness(1.2)}
+.xax{display:flex;justify-content:space-between;color:var(--text-secondary);font-size:12px;margin:5px 0 0;padding-left:var(--yw,18px)}
+.tt{position:absolute;z-index:5;pointer-events:none;background:#0d1030;border:1px solid var(--border);border-radius:10px;padding:6px 10px;white-space:nowrap;transform:translate(-50%,-100%);box-shadow:0 8px 20px #0008;font-size:13px;color:var(--text-secondary)}
+.tt b{display:block;color:var(--text-primary);font-size:16px;font-weight:600}
+.tt[hidden]{display:none}
+
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--text-secondary);font-size:14px;min-height:32px;display:flex;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--text-secondary);font-weight:500}
+
+.own{display:flex;gap:12px;align-items:flex-start}
+.own input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--series-1);flex:none}
+.own label{cursor:pointer}
+footer{color:var(--text-secondary);font-size:13px;text-align:center;padding:4px 8px}
+footer a{color:var(--text-secondary)}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Statistika čestitke</h1>
+      <p class="sub" id="upd">Učitavam…</p>
+    </div>
+    <div class="bar-actions"><button id="refresh" type="button">Osveži</button></div>
+  </header>
+
+  <p class="msg" id="err" hidden></p>
+
+  <div id="data">
+    <section class="kpis" aria-label="Ukupno">
+      <div class="kpi main"><span class="lbl"><span class="ico" aria-hidden="true">🎮</span>Igranja</span><span class="val" id="k-play">–</span><span class="ctx">svaki klik na „Kreni" ili „Igraj ponovo"</span></div>
+      <div class="kpi main"><span class="lbl"><span class="ico" aria-hidden="true">🙅</span>Pokušaji da pritisne „Ne"</span><span class="val" id="k-no">–</span><span class="ctx" id="k-no-ctx">svaki put kad je dugme „Ne" pobeglo</span></div>
+      <div class="kpi"><span class="lbl">Otvaranja stranice</span><span class="val" id="k-visit">–</span></div>
+      <div class="kpi"><span class="lbl">Kliknula „Važi"</span><span class="val" id="k-yes">–</span></div>
+    </section>
+
+    <section class="card" style="margin-top:16px" aria-labelledby="f-h">
+      <h2 id="f-h">Dokle je stigla</h2>
+      <p class="note">Ukupan broj puta za svaki korak, od otvaranja do „Važi".</p>
+      <div class="funnel" id="funnel"></div>
+    </section>
+
+    <section class="card" style="margin-top:16px" aria-labelledby="d-h">
+      <h2 id="d-h">Poslednjih 7 dana</h2>
+      <p class="note">Po danu (srpsko vreme). Pređi prstom ili mišem preko stuba za tačan broj.</p>
+      <div class="multi" id="multi"></div>
+      <details>
+        <summary>Prikaži kao tabelu</summary>
+        <table id="tbl"><thead><tr><th>Dan</th><th>Otvaranja</th><th>Igranja</th><th>Pokušaji „Ne"</th></tr></thead><tbody></tbody></table>
+      </details>
+    </section>
+  </div>
+
+  <section class="card own">
+    <input type="checkbox" id="owner">
+    <div>
+      <label for="owner"><b>Ne broji moje igranje na ovom uređaju</b></label>
+      <p class="note" id="ownerNote">Uključi ovo na svom telefonu/računaru da tvoje testiranje ne kvari brojeve.</p>
+    </div>
+  </section>
+
+  <footer>Brojevi se čuvaju na besplatnom brojaču <a href="https://abacus.jasoncameron.dev" rel="noopener" target="_blank">abacus.jasoncameron.dev</a>. Brojač se briše ako ~6 meseci nema nijednog novog otvaranja.</footer>
+</main>
+
+<script>
+(()=>{
+const API='https://abacus.jasoncameron.dev';
+const Q=new URLSearchParams(location.search);
+const NS=(Q.get('ns')||'kcd1ef55f5480ab69').replace(/[^\w.-]/g,'');
+const $=s=>document.querySelector(s);
+const fmt=n=>n==null?'–':n.toLocaleString('sr-RS');
+
+/* --- this device = the owner: don't count its plays --- */
+const own=$('#owner');
+let first=false;
+try{if(localStorage.getItem('ck_owner')==null){localStorage.setItem('ck_owner','1');first=true;}own.checked=localStorage.getItem('ck_owner')==='1';}catch(e){own.disabled=true;}
+if(first)$('#ownerNote').textContent='Uključeno automatski: na ovom uređaju je otvorena statistika, pa se igranja odavde ne broje.';
+own.addEventListener('change',()=>{try{localStorage.setItem('ck_owner',own.checked?'1':'0');}catch(e){}});
+
+/* --- day keys (Europe/Belgrade), oldest first --- */
+function days(n){
+  let y,m,d;
+  try{[y,m,d]=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Belgrade'}).format(new Date()).split('-').map(Number);}
+  catch(e){const t=new Date();y=t.getFullYear();m=t.getMonth()+1;d=t.getDate();}
+  const out=[];
+  for(let i=n-1;i>=0;i--){const t=new Date(Date.UTC(y,m-1,d-i));
+    const Y=t.getUTCFullYear(),M=t.getUTCMonth()+1,D=t.getUTCDate();
+    out.push({key:''+Y+String(M).padStart(2,'0')+String(D).padStart(2,'0'),label:D+'.'+M+'.',today:i===0});}
+  return out;
+}
+
+/* --- fetch counts (404 = never happened = 0). The counter allows ~30 requests / 10 s,
+       so one refresh asks for 28 keys, 3 at a time, and waits out a 429. --- */
+async function getCount(key,tries=3){
+  const r=await fetch(API+'/get/'+encodeURIComponent(NS)+'/'+encodeURIComponent(key),{cache:'no-store'});
+  if(r.status===404)return 0;
+  if(r.status===429&&tries>0){await new Promise(f=>setTimeout(f,3500));return getCount(key,tries-1);}
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const j=await r.json();return typeof j.value==='number'?j.value:0;
+}
+async function getAll(keys){
+  const out={},q=[...keys];let failed=0;
+  await Promise.all(Array.from({length:3},async()=>{
+    while(q.length){const k=q.shift();try{out[k]=await getCount(k);}catch(e){out[k]=null;failed++;}}
+  }));
+  return{out,failed};
+}
+
+/* --- rendering --- */
+function renderFunnel(v){
+  const steps=[['Otvorila stranicu',v.visit],['Pokrenula igru',v.play],['Skupila svih 29 svećica',v.finish],['Otvorila poruku',v.envelope],['Kliknula „Važi"',v.yes]];
+  const max=Math.max(1,...steps.map(s=>s[1]||0)),box=$('#funnel');box.textContent='';
+  for(const [name,val] of steps){
+    const row=document.createElement('div');row.className='frow';
+    const nm=document.createElement('div');nm.className='name';nm.textContent=name;
+    const tr=document.createElement('div');tr.className='track';
+    const fill=document.createElement('div');fill.className='fill'+(val?'':' zero');fill.style.width=((val||0)/max*85)+'%';
+    const num=document.createElement('span');num.className='num';num.textContent=fmt(val);
+    tr.append(fill,num);row.append(nm,tr);box.append(row);
+  }
+}
+const tip=document.createElement('div');tip.className='tt';tip.hidden=true;document.body.append(tip);
+let tipFor=null;
+function showTip(col,day,val,what){
+  const r=col.getBoundingClientRect();tip.textContent='';
+  const b=document.createElement('b');b.textContent=fmt(val);tip.append(b,document.createTextNode(what+' · '+(day.today?'danas':day.label)));
+  tip.hidden=false;
+  const x=Math.min(innerWidth-70,Math.max(70,r.left+r.width/2));
+  tip.style.left=(x+scrollX)+'px';tip.style.top=(r.top+scrollY+r.height-(col.firstChild.offsetHeight||0)-8)+'px';
+  document.querySelectorAll('.col.act').forEach(c=>c.classList.remove('act'));col.classList.add('act');tipFor=col;
+}
+function hideTip(){tip.hidden=true;tipFor=null;document.querySelectorAll('.col.act').forEach(c=>c.classList.remove('act'));}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.col'))hideTip();});
+addEventListener('scroll',hideTip,{passive:true});
+function niceMax(m){if(m<=4)return 4;const p=Math.pow(10,Math.floor(Math.log10(m))),s=m/p;return (s<=2?2:s<=5?5:10)*p;}
+function renderDaily(D,vals){
+  const box=$('#multi');box.textContent='';
+  const series=[['visit','Otvaranja','otvaranja'],['play','Igranja','igranja'],['noTry','Pokušaji „Ne"','pokušaja „Ne"']];
+  for(const [k,title,what] of series){
+    const data=D.map(d=>vals[k+'-'+d.key]),tot=data.reduce((a,b)=>a+(b||0),0),mx=niceMax(Math.max(0,...data.map(x=>x||0)));
+    const c=document.createElement('div');c.className='chart';
+    const h=document.createElement('div');h.className='ch';const hb=document.createElement('b');hb.textContent=title;const hs=document.createElement('span');hs.textContent='ukupno '+fmt(tot);h.append(hb,hs);
+    const plot=document.createElement('div');plot.className='plot';
+    const yax=document.createElement('div');yax.className='yax';for(const t of [mx,mx/2,0]){const s=document.createElement('span');s.textContent=fmt(t);yax.append(s);}
+    const cols=document.createElement('div');cols.className='cols';cols.setAttribute('role','list');
+    D.forEach((d,i)=>{
+      const v=data[i]||0,col=document.createElement('div');col.className='col';col.tabIndex=0;col.setAttribute('role','listitem');
+      col.setAttribute('aria-label',(d.today?'danas':d.label)+': '+fmt(data[i])+' '+what);
+      const bar=document.createElement('i');bar.style.height=(v/mx*100)+'%';col.append(bar);
+      const on=()=>showTip(col,d,data[i],' '+what);
+      col.addEventListener('pointerenter',on);col.addEventListener('focus',on);col.addEventListener('pointerdown',on);
+      col.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hideTip();});col.addEventListener('blur',hideTip);
+      cols.append(col);
+    });
+    plot.append(yax,cols);
+    const x=document.createElement('div');x.className='xax';
+    for(const t of [D[0].label,D[Math.floor(D.length/2)].label,'danas']){const s=document.createElement('span');s.textContent=t;x.append(s);}
+    c.append(h,plot,x);box.append(c);
+    requestAnimationFrame(()=>x.style.paddingLeft=(yax.offsetWidth+6)+'px');
+  }
+  const tb=$('#tbl tbody');tb.textContent='';
+  for(const d of [...D].reverse()){
+    const tr=document.createElement('tr');
+    for(const t of [d.today?'danas ('+d.label+')':d.label,fmt(vals['visit-'+d.key]),fmt(vals['play-'+d.key]),fmt(vals['noTry-'+d.key])]){const td=document.createElement('td');td.textContent=t;tr.append(td);}
+    tb.append(tr);
+  }
+}
+
+let busy=false,lastLoad=0;
+async function load(){
+  if(busy)return;busy=true;lastLoad=Date.now();$('#data').classList.add('loading');$('#refresh').disabled=true;
+  const D=days(7),tot=['visit','play','finish','envelope','noTry','noTry1','yes'];
+  const keys=[...tot,...D.flatMap(d=>['visit-'+d.key,'play-'+d.key,'noTry-'+d.key])];
+  try{
+    const {out:v,failed}=await getAll(keys);
+    if(failed===keys.length)throw new Error('offline');
+    $('#k-play').textContent=fmt(v.play);$('#k-no').textContent=fmt(v.noTry);$('#k-visit').textContent=fmt(v.visit);$('#k-yes').textContent=fmt(v.yes);
+    $('#k-no-ctx').textContent=v.envelope
+      ?'u '+fmt(v.noTry1||0)+' od '+fmt(v.envelope)+' otvaranja poruke · prosečno '+((v.noTry||0)/v.envelope).toLocaleString('sr-RS',{maximumFractionDigits:1})+' po poruci'
+      :'svaki put kad je dugme „Ne" pobeglo';
+    renderFunnel(v);renderDaily(D,v);
+    $('#err').hidden=!failed;if(failed)$('#err').textContent='Deo brojeva nije stigao ('+failed+'). Probaj „Osveži" za minut.';
+    $('#upd').textContent='Ažurirano '+new Date().toLocaleTimeString('sr-RS',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+(NS!=='kcd1ef55f5480ab69'?' · test: '+NS:'');
+  }catch(e){
+    $('#err').hidden=false;$('#err').textContent='Ne mogu da učitam brojeve — proveri internet pa klikni „Osveži".';
+  }finally{busy=false;$('#data').classList.remove('loading');$('#refresh').disabled=false;}
+}
+$('#refresh').addEventListener('click',load);
+load();
+setInterval(()=>{if(!document.hidden)load();},90000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastLoad>20000)load();});
+})();
+</script>
+</body>
+</html>

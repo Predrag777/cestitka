@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Za Stasku, Rođendanska trka</title>
+<title>Rođendanska čestitka za Stasku</title>
+<meta name="theme-color" content="#141a3d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="claude:search" content="A small 3D December runner game made for phones. A cartoon girl with long brown hair runs down a snowy street of lit-up houses and string lights, switching lanes and jumping to collect candles and gifts while avoiding snowmen and ice; then she blows out candles on a cake and opens a playful message card. Endless runner, lane runner, 3D birthday e-card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +15,7 @@
 :root{color-scheme:dark;--night:#141a3d;--gold:#ffcf5c;--rose:#ff5d82;--cream:#fff7ee;--ink:#2e1f33}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--night);overflow:hidden;overscroll-behavior:none}
-body{font:16px/1.45 Fredoka,system-ui,sans-serif;color:var(--cream);user-select:none;-webkit-user-select:none;touch-action:none}
+body{font:16px/1.45 Fredoka,system-ui,sans-serif;color:var(--cream);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #c,#fx2{position:fixed;left:0;top:0;display:block;touch-action:none}
 #fx2{pointer-events:none;z-index:7}
 #hud{position:fixed;top:10px;left:10px;z-index:5;display:flex;gap:8px;opacity:0;transition:opacity .4s;pointer-events:none}
@@ -37,8 +40,6 @@ h1,h2{font-family:Pacifico,cursive;font-weight:400;line-height:1.15;margin:0 0 8
 h1{font-size:34px}h2{font-size:30px}
 p{margin:0 0 10px;font-size:17px}
 .tag{display:inline-block;background:#ffe6ec;color:#c23a5c;border-radius:999px;padding:3px 14px;font-weight:600;font-size:14px;margin-bottom:6px}
-.how{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0 14px;padding:0;list-style:none;font-size:14px}
-.how li{background:#efe8f3;border-radius:10px;padding:5px 10px}
 .small{font-size:14px;opacity:.78}
 button{font:600 19px Fredoka,system-ui,sans-serif;border:0;border-radius:999px;padding:12px 30px;min-height:50px;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -51,15 +52,64 @@ button:disabled{opacity:.6}
 #no{background:#e9e2ec;color:#6a5870;box-shadow:0 5px 0 #c9bfce}
 .when{background:#fff0d6;border-radius:16px;padding:10px 12px;font-weight:600;color:#7a4b12}
 .stamp{width:58px;height:58px;margin:-50px auto 6px;border-radius:50%;background:#e0344c;color:#fff;display:grid;place-items:center;font:700 26px Fredoka,sans-serif;box-shadow:0 4px 0 #a8263a,0 0 0 5px var(--cream)}
+/* hearts on the message card */
+#msgOv .card{position:relative;z-index:1}
+.ov.on .stamp{animation:thump 1.4s ease-in-out infinite}
+@keyframes thump{0%,28%,70%,100%{transform:scale(1)}14%,42%{transform:scale(1.14)}}
+.deco{position:absolute;inset:0;z-index:-1;border-radius:inherit;overflow:hidden;pointer-events:none}
+.deco i,.floaty i{position:absolute;font-style:normal;line-height:1}
+.deco i{animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:rotate(var(--r,0deg)) scale(1)}50%{transform:rotate(var(--r,0deg)) scale(1.18)}}
+.floaty{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.floaty i{bottom:-40px;opacity:0;animation:rise linear infinite}
+.ov:not(.on) .floaty i{animation-play-state:paused}
+@keyframes rise{0%{transform:translateY(0) rotate(var(--r,0deg));opacity:0}10%,80%{opacity:var(--o,.8)}100%{transform:translateY(calc(-100vh - 80px)) rotate(var(--r,0deg));opacity:0}}
+@media (prefers-reduced-motion:reduce){.ov.on .stamp,.deco i{animation:none}.floaty{display:none}}
 .env{position:relative;width:236px;height:154px;border-radius:14px;background:#fbe1cf;box-shadow:0 18px 40px #0008;padding:0;animation:wob 1.6s ease-in-out infinite}
 .env::before{content:'';position:absolute;inset:0;border-radius:14px;background:linear-gradient(to top right,#f6cdb3 50%,transparent 50.5%) left/50% 100% no-repeat,linear-gradient(to top left,#f6cdb3 50%,transparent 50.5%) right/50% 100% no-repeat}
 .env::after{content:'';position:absolute;left:0;right:0;top:0;height:62%;background:#f0bc9f;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:14px 14px 0 0}
 .seal{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;background:#e0344c;color:#fff;display:grid;place-items:center;font-size:24px;z-index:1;box-shadow:0 3px 0 #a8263a}
 .envtxt{font-weight:600;font-size:19px;text-align:center;text-shadow:0 2px 8px #000a}
 @keyframes wob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) scale(1.05)}}
-#ttl{position:absolute;left:0;right:0;top:max(5vh,18px);text-align:center;pointer-events:none;padding:0 56px}
-#ttl span{display:block;font:600 clamp(22px,6vw,30px)/1.2 Fredoka,sans-serif;color:#fff;text-shadow:0 2px 10px #000b}
-#ttl b{display:block;font:400 clamp(34px,10vw,60px)/1.25 Pacifico,cursive;color:var(--gold);text-shadow:0 0 18px #ffb34788,0 3px 0 #b3742a,0 4px 14px #000a}
+/* ---- intro: title pops in after she runs up to the camera ---- */
+#ttl{position:absolute;left:0;right:0;top:max(4vh,14px);text-align:center;pointer-events:none;padding:0 50px}
+#ttl::before{content:'';position:absolute;left:50%;top:50%;width:min(130vw,900px);height:170%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(28,10,42,.72),rgba(28,10,42,.42) 55%,transparent);z-index:-1;opacity:0;transition:opacity .8s}
+#ttl.on::before{opacity:1}
+#ttl1{display:block;font:700 clamp(24px,7.2vw,42px)/1.2 Fredoka,sans-serif;color:#fff;letter-spacing:.02em;text-shadow:2px 0 0 #2a0f33,-2px 0 0 #2a0f33,0 -2px 0 #2a0f33,0 2px 0 #2a0f33,0 4px 0 #2a0f33,0 0 16px #000b}
+#ttl1 .w{display:inline-block;white-space:nowrap}
+#ttl1 i{display:inline-block;font-style:normal;opacity:0}
+#ttl.on #ttl1 i{animation:letIn .6s cubic-bezier(.2,1.8,.4,1) calc(var(--d)*42ms) both,letWave 3s ease-in-out calc(1.6s + var(--d)*70ms) infinite}
+@keyframes letIn{0%{opacity:0;transform:translateY(46px) scale(.2) rotate(-25deg)}100%{opacity:1;transform:none}}
+@keyframes letWave{0%,24%,100%{transform:none}12%{transform:translateY(-7px) rotate(-4deg)}}
+#ttl2{display:inline-block;font:400 clamp(48px,min(15vw,12vh),96px)/1.3 Pacifico,cursive;color:#ffd96b;text-shadow:0 4px 0 #9a5a14,0 0 3px #5a2a00,0 8px 24px #000d,0 0 34px #ffb347aa;opacity:0}
+#ttl.on #ttl2{animation:bigIn 1s cubic-bezier(.2,1.6,.4,1) var(--d2,1s) both,hbGlow 2.4s ease-in-out calc(var(--d2,1s) + 1.2s) infinite}
+@keyframes bigIn{0%{opacity:0;transform:scale(0) rotate(-10deg)}100%{opacity:1;transform:none}}
+/* only a big "Kreni" button on the start screen */
+#intro{padding-bottom:max(7vh,22px)}
+#start{font-size:26px;padding:16px 54px;min-height:62px;opacity:0;pointer-events:none;box-shadow:0 6px 0 #c23a5c,0 0 0 0 #ff5d8299}
+#intro.ready #start{pointer-events:auto;animation:btnIn .8s cubic-bezier(.2,1.6,.4,1) both,btnGlow 1.8s ease-out .8s infinite}
+#start:active{filter:brightness(.9)}
+@keyframes btnIn{0%{opacity:0;transform:translateY(60px) scale(.6)}100%{opacity:1;transform:none}}
+@keyframes btnGlow{0%{box-shadow:0 6px 0 #c23a5c,0 0 0 0 #ff5d8299}100%{box-shadow:0 6px 0 #c23a5c,0 0 0 22px #ff5d8200}}
+#introP{margin:0;font-weight:600;font-size:18px;text-align:center;max-width:340px;text-shadow:0 2px 8px #000c}
+#introP:empty{display:none}
+/* in-game hint, shown for a few seconds at the start of the first run */
+#howto{position:fixed;left:0;right:0;bottom:max(4vh,14px);z-index:6;display:flex;gap:10px;justify-content:center;padding:0 16px;pointer-events:none;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .6s cubic-bezier(.2,1.5,.4,1)}
+#howto.on{opacity:1;transform:none}
+.tu{flex:1;max-width:160px;background:rgba(255,247,238,.94);border-radius:18px;padding:8px 8px 10px;display:flex;flex-direction:column;align-items:center;box-shadow:0 10px 30px #0006}
+.tu b{font-size:20px;line-height:1.2;color:var(--ink)}
+.tu small{font-size:14px;line-height:1.2;color:#6a5870}
+.ico{position:relative;width:96px;height:60px}
+.ico span{position:absolute;left:50%;top:12px;font-size:38px;line-height:1;transform:translateX(-50%);filter:drop-shadow(0 3px 3px #0003)}
+.sw span{animation:swF 1.5s ease-in-out infinite}
+@keyframes swF{0%,100%{transform:translateX(-50%) translateX(-18px) rotate(-14deg)}50%{transform:translateX(-50%) translateX(18px) rotate(14deg)}}
+.sw em{position:absolute;top:8px;font:700 30px/1 Fredoka,sans-serif;font-style:normal;color:var(--rose);animation:arr 1.5s ease-in-out infinite}
+.sw em:first-child{left:0}.sw em:last-child{right:0;animation-delay:.75s}
+@keyframes arr{0%,100%{opacity:.25}25%{opacity:1}}
+.tp span{animation:tapF 1s ease-in-out infinite}
+.tp i{position:absolute;left:50%;top:6px;width:34px;height:34px;margin-left:-17px;border:3px solid var(--rose);border-radius:50%;opacity:0;animation:tapR 1s ease-out infinite}
+@media (max-height:520px){.ico{height:46px}.ico span{font-size:30px;top:8px}.sw em{font-size:24px}#start{font-size:22px;padding:12px 44px;min-height:52px}}
+@media (prefers-reduced-motion:reduce){#ttl.on #ttl1 i,#ttl.on #ttl2{animation:none;opacity:1}.sw span,.sw em,.tp span,.tp i{animation:none}#intro.ready #start{animation:none;opacity:1}}
 #hb,#tip{position:fixed;left:0;right:0;text-align:center;z-index:6;pointer-events:none;opacity:0;transition:opacity .5s,transform .6s cubic-bezier(.2,1.6,.4,1)}
 #hb{top:max(3vh,12px);transition:opacity .3s}
 #hb.on{opacity:1}
@@ -94,11 +144,14 @@ button:disabled{opacity:.6}
 </style>
 </head>
 <body>
-<div class="ov bot on" id="intro"><div id="ttl"><span>Za Stasku,</span><b>Rođendanska trka</b></div><div class="card">
-  <p id="introP">Pokupi <b>29 svećica</b> 🕯️ i sakupi poklone 🎁 i srca ❤️</p>
-  <ul class="how"><li><b>Prevuci levo/desno</b> — traka</li><li><b>Dodir</b> — skok</li><li>Zaobiđi Sneška, preskoči led</li></ul>
+<div class="ov bot on" id="intro"><div id="ttl"><span id="ttl1">Rođendanska čestitka</span><b id="ttl2">za Stasku</b></div>
+  <p id="introP"></p>
   <button class="go" id="start" disabled>Učitavam…</button>
-</div></div>
+</div>
+<div id="howto" aria-hidden="true">
+  <div class="tu"><div class="ico sw"><em>‹</em><span>👆</span><em>›</em></div><b>Swipe ← →</b><small>skretanje</small></div>
+  <div class="tu"><div class="ico tp"><i></i><span>👆</span></div><b>Tap</b><small>skok</small></div>
+</div>
 
 <div id="hud"><div class="pill" id="pC"><span>🕯️</span><b id="cnt">0 / 29</b><i><u id="bar"></u></i></div><div class="pill" id="pG"><span>🎁</span><b id="gc">0</b></div><div class="pill" id="pH"><span>❤️</span><b id="hc">0</b></div><div class="pill" id="pM"><span>🧲</span></div></div>
 <div id="fx"></div>
@@ -111,13 +164,22 @@ button:disabled{opacity:.6}
   <div class="envtxt">Imaš poruku 💌<br><span class="small">dodirni da otvoriš</span></div>
 </div>
 
-<div class="ov dim" id="msgOv"><div class="card" style="margin-top:30px">
+<div class="ov dim" id="msgOv"><div class="floaty" id="msgHearts" aria-hidden="true"></div><div class="card" style="margin-top:30px">
+  <div class="deco" aria-hidden="true">
+    <i style="left:14px;top:12px;font-size:28px;--r:-18deg;color:#ff5d82;opacity:.5">♥</i>
+    <i style="left:10px;top:48px;font-size:14px;--r:12deg;color:#e0344c;opacity:.35;animation-delay:-.6s">♥</i>
+    <i style="right:16px;top:14px;font-size:22px;--r:16deg;color:#e0344c;opacity:.42;animation-delay:-.9s">♥</i>
+    <i style="left:5px;top:50%;font-size:12px;--r:-8deg;color:#ff9aae;opacity:.6;animation-delay:-1.2s">♥</i>
+    <i style="right:5px;top:62%;font-size:12px;--r:10deg;color:#ff5d82;opacity:.45;animation-delay:-.3s">♥</i>
+    <i style="left:16px;bottom:16px;font-size:24px;--r:-12deg;color:#e0344c;opacity:.42;animation-delay:-1.5s">♥</i>
+    <i style="left:48px;bottom:12px;font-size:13px;--r:14deg;color:#ff5d82;opacity:.4;animation-delay:-.8s">♥</i>
+    <i style="right:16px;bottom:14px;font-size:30px;--r:14deg;color:#ff5d82;opacity:.5;animation-delay:-.4s">♥</i>
+  </div>
   <div class="stamp">♥</div>
   <h2 id="mT"></h2>
   <p id="m1"></p>
   <p id="m2"></p>
   <p class="when" id="m3"></p>
-  <p style="margin:0"><b id="mQ"></b></p>
   <div class="btns" id="btns"><button id="yes"></button><button id="no"></button></div>
 </div></div>
 
@@ -138,12 +200,13 @@ button:disabled{opacity:.6}
 /* ====== PODEŠAVANJA — slobodno menjaj tekst ====== */
 const CFG={
   name:'Staska',
+  introTop:'Rođendanska čestitka',
+  introName:'za Stasku',
   goal:29,
-  title:'Psst, Staska… 💌',
-  m1:'Dosta smo se dopisivali — vreme je da se napokon vidimo uživo. 🙂',
-  m2:'Znam da su ti novi ljudi malo strašni, ali ja više i nisam baš nepoznat, zar ne? 😄',
+  title:'Srećan rođendan, Staska!',
+  m1:'Dopisivali smo se dovoljno da znam da nam neće faliti tema. 😊',
+  m2:'Napolju je hladno, a meni to zvuči kao savršen izgovor za toplu kafu.',
   m3:'Četvrtak u 19h: kafa? ☕',
-  ask:'Hoćeš da izađemo na kafu u četvrtak u 19h?',
   yesBtn:'Važi',
   yesTitle:'Jeeej! 🎉',
   yesText:'Vidimo se u četvrtak u 19h na kafi, Staska! ☕',
@@ -151,7 +214,49 @@ const CFG={
 };
 
 const $=s=>document.querySelector(s);
-if(!window.THREE){$('#start').textContent='Osveži stranicu';$('#introP').textContent='Igra nije mogla da se učita — proveri internet pa osveži stranicu.';return;}
+
+/* ====== STATISTIKA — brojevi se vide na statistika.html ======
+   Ne broji se: localhost / lokalna mreža, i uređaj na kom je otvorena statistika.html.
+   ?track=<namespace> uključuje brojanje i za test. */
+const STATS={api:'https://abacus.jasoncameron.dev',ns:'kcd1ef55f5480ab69'};
+const TRK=(()=>{
+  let on=/^https?:$/.test(location.protocol)&&!/^(localhost|127\.|10\.|192\.168\.|\[::1\]|$)/.test(location.hostname),ns=STATS.ns;
+  try{
+    if(localStorage.getItem('ck_owner')==='1')on=false;
+    const q=new URLSearchParams(location.search);if(q.has('track')){on=true;ns=q.get('track')||ns;}
+  }catch(e){}
+  return{on,ns};
+})();
+const dayKey=()=>{
+  try{return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Belgrade'}).format(new Date()).replace(/-/g,'');}
+  catch(e){const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');}
+};
+// The counter allows ~30 requests / 10 s, so hits go through a slow queue (saved on the
+// device, so anything not yet sent goes out on the next visit). Keys must be 3–64 chars.
+const TQ_KEY='ck_q_'+TRK.ns,sleep=ms=>new Promise(f=>setTimeout(f,ms));
+let tq=[],tBusy=false;
+try{tq=JSON.parse(localStorage.getItem(TQ_KEY)||'[]');if(!Array.isArray(tq))tq=[];}catch(e){tq=[];}
+const tSave=()=>{try{localStorage.setItem(TQ_KEY,JSON.stringify(tq.slice(-300)));}catch(e){}};
+async function tPump(){
+  if(tBusy||!TRK.on)return;tBusy=true;let fails=0;
+  while(tq.length){
+    let r=null;
+    try{r=await fetch(STATS.api+'/hit/'+TRK.ns+'/'+tq[0],{cache:'no-store',keepalive:true});}catch(e){}
+    if(r&&r.status===429){await sleep(3500);continue;}
+    if(!r||r.status>=500){if(++fails>=4)break;await sleep(2500*fails);continue;} // offline: try again next visit
+    fails=0;tq.shift();tSave();await sleep(400);
+  }
+  tBusy=false;
+}
+function track(k){
+  if(!TRK.on)return;
+  tq.push(k);if(k==='visit'||k==='play'||k==='noTry')tq.push(k+'-'+dayKey());
+  tSave();tPump();
+}
+track('visit');
+addEventListener('online',tPump);
+
+if(!window.THREE){$('#start').textContent='Osveži stranicu';$('#start').disabled=false;$('#start').onclick=()=>location.reload();$('#introP').textContent='Igra nije mogla da se učita — proveri internet pa osveži stranicu.';$('#ttl').classList.add('on');$('#intro').classList.add('ready');return;}
 const T3=THREE,PI=Math.PI,TAU=PI*2;
 const R=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
@@ -175,6 +280,8 @@ function resize(){
   const d=Math.min(window.devicePixelRatio||1,2);FW=w;FH=h;fc.width=w*d;fc.height=h*d;fc.style.width=w+'px';fc.style.height=h+'px';fx.setTransform(d,0,0,d,0,0);
 }
 addEventListener('resize',resize);resize();
+// iOS sometimes reports the old size right after rotating — measure again a moment later
+addEventListener('orientationchange',()=>{setTimeout(resize,250);setTimeout(resize,700);});
 
 scene.add(new T3.HemisphereLight(0xb4c2ff,0x4a4272,.6));
 const sun=new T3.DirectionalLight(0xfff1e0,.62);sun.position.set(4,10,8);scene.add(sun);
@@ -570,6 +677,13 @@ $('#mute').addEventListener('click',()=>{
   muted=!muted;$('#mute').classList.toggle('off',muted);initAudio();
   if(master)master.gain.setTargetAtTime(muted?0:.55,AC.currentTime,.05);
 });
+// phones: pause sound when the app goes to the background, resume when back
+document.addEventListener('visibilitychange',()=>{
+  if(!AC)return;
+  try{if(document.hidden)AC.suspend();else AC.resume();}catch(e){}
+});
+// iOS may refuse to resume without a tap — any touch brings the sound back
+document.addEventListener('pointerdown',()=>{try{if(AC&&!document.hidden&&AC.state!=='running')AC.resume();}catch(e){}},true);
 
 /* ---------- UI helpers ---------- */
 const show=id=>$(id).classList.add('on'),hide=id=>$(id).classList.remove('on');
@@ -584,7 +698,12 @@ let blinkT=2,blinking=0,gMode='wave';
 const camFrom=[new T3.Vector3(),new T3.Vector3()];
 const tanH=()=>Math.tan(camera.fov*PI/360);
 const V=(x,y,z)=>new T3.Vector3(x,y,z);
-const camIntro=()=>{const d=Math.max(3.4,1.35/(tanH()*camera.aspect));return[V(0,1.75,d),V(0,1.2,0)];};
+const camIntro=()=>{
+  if(camera.aspect<1){const d=Math.max(3.4,1.35/(tanH()*camera.aspect));return[V(0,1.75,d),V(0,1.2,0)];}
+  // landscape: fit her between the title (top) and the Kreni button (bottom)
+  const tF=innerHeight<=520?.3:.27,bF=innerHeight<=520?.76:.8,H=2.5/(bF-tF),d=H/2/tanH(),ly=1.2-(.5-(tF+bF)/2)*H;
+  return[V(0,ly+.6,d),V(0,ly,0)];
+};
 const camRun=()=>[V(P.x*.55,4.4,8.4),V(P.x*.35,1.3,-7)];
 const camCake=()=>{const d=Math.max(5.6,2.6/(tanH()*camera.aspect));return[V(.15,2.3,d),V(.15,2.3,0)];};
 
@@ -649,7 +768,7 @@ function physics(dt){
   girl.root.visible=!(P.inv>0&&Math.floor(T*14)%2===0);
 }
 function startOutro(){
-  state='outro';outT=0;
+  state='outro';outT=0;track('finish');
   for(const e of ents)if(e.kind==='snow'||e.kind==='ice')sparkle(e.x,1,e.z,10,[0xffffff],true);
   clearEnts();stopMusic();sfx('yay');pop('Sve svećice! 🎉','#ffd66b');confetti(70,false);
 }
@@ -838,9 +957,9 @@ function poseGirl(dt){
     hz=0;
   }else if(gMode==='wave'){zR=2.4+Math.sin(T*7)*.35;}
   else if(gMode==='cheer'){zL=-2.5;zR=2.5;hx=Math.sin(T*12)*.12;}
-  const g=girl;
-  g.legs[0].rotation.x=L;g.legs[1].rotation.x=Rl;g.arms[0].rotation.x=aL;g.arms[1].rotation.x=aR;g.arms[0].rotation.z=zL;g.arms[1].rotation.z=zR;
-  g.body.position.y=bob;g.hair.rotation.x=hx;g.head.rotation.z=hz;
+  const g=girl,sk=gMode==='run'?1:Math.min(1,dt*12),S=(o,p,v)=>{o[p]+=(v-o[p])*sk;};
+  S(g.legs[0].rotation,'x',L);S(g.legs[1].rotation,'x',Rl);S(g.arms[0].rotation,'x',aL);S(g.arms[1].rotation,'x',aR);S(g.arms[0].rotation,'z',zL);S(g.arms[1].rotation,'z',zR);
+  S(g.body.position,'y',bob);S(g.hair.rotation,'x',hx);S(g.head.rotation,'z',hz);
   blinkT-=dt;if(blinkT<0){blinking=.13;blinkT=R(2,4.5);}blinking=Math.max(0,blinking-dt);
   const f=gMode==='blow'?FACE.blow:gMode==='cheer'?FACE.happy:blinking>0?FACE.blink:FACE.open;
   if(g.faceMat.map!==f)g.faceMat.map=f;
@@ -866,13 +985,97 @@ addEventListener('keydown',e=>{
 
 /* ---------- texts ---------- */
 $('#hbName').textContent=CFG.name+'!';
-$('#mT').textContent=CFG.title;$('#m1').textContent=CFG.m1;$('#m2').textContent=CFG.m2;$('#m3').textContent=CFG.m3;$('#mQ').textContent=CFG.ask;
+$('#mT').textContent=CFG.title;$('#m1').textContent=CFG.m1;$('#m2').textContent=CFG.m2;$('#m3').textContent=CFG.m3;
+{ // hearts floating up behind the message card
+  const fh=$('#msgHearts'),C=['#e0203a','#ff5d82','#ff2f4f','#ff9aae','#ffd0da'];
+  for(let i=0;i<20;i++){const h=document.createElement('i');h.textContent='♥';
+    h.style.cssText=`left:${R(0,96).toFixed(1)}%;font-size:${R(14,32)|0}px;color:${C[i%5]};--r:${R(-25,25)|0}deg;--o:${R(.5,.9).toFixed(2)};animation-duration:${R(6,11).toFixed(1)}s;animation-delay:-${R(0,10).toFixed(1)}s`;
+    fh.appendChild(h);}
+}
 $('#yes').textContent=CFG.yesBtn;$('#no').textContent=CFG.noLabels[0];
 $('#yT').textContent=CFG.yesTitle;$('#yX').textContent=CFG.yesText;
+{ // title letters pop in one by one, each in a festive color
+  const TTL_COLS=['#ff5d82','#ffd66b','#7ad1ff','#b6f0a0','#ff9f43','#d4b0ff'];
+  const t1=$('#ttl1');t1.textContent='';let n=0;
+  CFG.introTop.split(' ').forEach((w,wi)=>{
+    if(wi)t1.appendChild(document.createTextNode(' '));
+    const s=document.createElement('span');s.className='w';
+    for(const ch of w){const i=document.createElement('i');i.textContent=ch;i.style.color=TTL_COLS[n%TTL_COLS.length];i.style.setProperty('--d',n++);s.appendChild(i);}
+    t1.appendChild(s);
+  });
+  $('#ttl2').textContent=CFG.introName;
+  var TTL_D2=n*42+350;$('#ttl').style.setProperty('--d2',TTL_D2+'ms');
+}
+
+/* ---------- intro: she runs up to the camera, then the title + hearts pop ---------- */
+const IZ=-27,IV=12.5,ITS=.42,IT1=(-IZ-IV*ITS/2)/IV,ITA=IT1+ITS; // start z, run speed, braking time, arrival time
+let introT=0,introArr=false,arriveT=0,introEv={},stepN=0,heartAcc=0,hops=0;
+const fHearts=[];
+const introZ=t=>{if(t<IT1)return IZ+IV*t;const u=Math.min(t-IT1,ITS);return IZ+IV*IT1+IV*u-IV*u*u/(2*ITS);};
+const introV=t=>t<IT1?IV:Math.max(0,IV*(1-(t-IT1)/ITS));
+function snowPuff(x,z,n,big){
+  const b=big?1.4:1;
+  for(let i=0;i<n;i++)emit(x+R(-.15,.15)*b,.08,z+R(-.1,.1),{vx:R(-.8,.8)*b*b,vy:R(.5,1.2)*b,vz:R(-.3,big?.4:1.2),g:2.2,life:R(.45,.75),size:R(.1,.18)*b,grow:1.6,color:0xffffff,normal:true,op:big?.55:.8});
+}
+function popHeart(x,y,z,vx,vy,vz,s,life,g){
+  const m=new T3.Mesh(heartGeo,heartM);m.position.set(x,y,z);m.scale.setScalar(.001);scene.add(m);
+  fHearts.push({m,v:V(vx,vy,vz),s,life,t:0,g,spin:R(-4,4),ph:R(0,6)});
+}
+function heartFountain(n){
+  const o=girl.root.position;
+  // fan out to both sides (never straight at the camera, so her face stays visible)
+  for(let i=0;i<n;i++){const s=i%2?1:-1,a=s*R(.5,1.35);popHeart(o.x+s*R(.15,.35),R(1.1,1.5),o.z-.05,Math.sin(a)*R(3.2,5.2),R(3.4,6),R(-.8,.3),R(.17,.32),R(1.9,2.7),5.5);}
+}
+function updHearts(dt){
+  for(let i=fHearts.length-1;i>=0;i--){
+    const h=fHearts[i];h.t+=dt;
+    if(h.t>=h.life){scene.remove(h.m);fHearts.splice(i,1);continue;}
+    h.v.y-=h.g*dt;h.v.multiplyScalar(1-dt*.9);h.m.position.addScaledVector(h.v,dt);h.m.position.x+=Math.sin(h.t*3+h.ph)*.25*dt;
+    h.m.rotation.y+=h.spin*dt;h.m.rotation.z=Math.sin(h.t*4+h.ph)*.25;
+    const k=h.t<.16?h.t/.16*1.3:h.t<.32?1.3-(h.t-.16)/.16*.3:1,e=Math.min(1,(h.life-h.t)/.4);
+    h.m.scale.setScalar(h.s*k*e+.001);
+  }
+}
+function clearHearts(){for(const h of fHearts)scene.remove(h.m);fHearts.length=0;}
+const once=(k,cond,fn)=>{if(cond&&!introEv[k]){introEv[k]=1;fn();}};
+function titleHearts(){
+  const el=$('#ttl2'),r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,w=el.offsetWidth/2;
+  heartBurst(cx,cy,1.15);hearts(16);
+  [[.6,.35],[1.05,.7]].forEach(([f,d])=>setTimeout(()=>{if(state!=='intro')return;heartBurst(clamp(cx-w*f-14,30,FW-30),cy,.85);heartBurst(clamp(cx+w*f+14,30,FW-30),cy,.85);},d*1000));
+}
+function introUpd(dt){
+  introT+=dt;const t=introT,o=girl.root.position,[cp,cl]=camIntro();
+  if(!introArr){
+    // running toward the camera
+    const z=introZ(t),v=introV(t);
+    o.set(0,0,z);girl.root.rotation.set(0,0,0);P.y=0;P.vy=0;
+    P.ph+=dt*Math.max(v,4)*.75;gMode='run';
+    const sN=Math.floor(P.ph/PI);if(sN!==stepN){stepN=sN;if(v>2)snowPuff(sN%2?-.14:.14,z+.1,3,false);}
+    const e=ease(clamp(t/ITA,0,1));
+    camera.position.set(cp.x,lerp(cp.y+.5,cp.y,e),cp.z); // stays below the string lights at z=5
+    look.set(0,cl.y,Math.min(cl.z,z));
+    if(t>=ITA){ // arrived: hop, cheer, hearts!
+      introArr=true;arriveT=t;o.z=0;P.vy=6.6;hops=1;gMode='cheer';
+      snowPuff(0,.05,10,true);heartFountain(16);
+    }
+  }else{
+    const a=t-arriveT;
+    P.vy-=26*dt;P.y+=P.vy*dt;
+    if(P.y<=0){P.y=0;P.vy=0;if(hops>0){hops--;P.vy=4.6;heartFountain(7);}}
+    o.y=P.y;gMode=a<1.7?'cheer':'wave';
+    camera.position.lerp(cp,.1);look.lerp(cl,.1);
+    heartAcc+=dt;if(heartAcc>.45){heartAcc=0;popHeart(o.x+R(-1.1,1.1),R(.6,1.6),o.z+R(-.2,.5),R(-.3,.3),R(.7,1.2),R(0,.3),R(.12,.22),R(2.2,3),-.5);}
+    once('title',a>.05,()=>show('#ttl'));
+    once('burst',a>TTL_D2/1000+.25,titleHearts);
+    once('card',a>TTL_D2/1000+.9,()=>$('#intro').classList.add('ready'));
+  }
+}
 
 function begin(){
-  initAudio();['#intro','#yesOv','#hb','#envOv','#msgOv','#tip'].forEach(hide);
+  initAudio();['#intro','#yesOv','#hb','#envOv','#msgOv','#tip','#howto'].forEach(hide);
   if(document.activeElement)document.activeElement.blur();
+  track('play');clearHearts();cparts=[];fxDirty=true;
+  if(!howtoShown){howtoShown=true;setTimeout(()=>{if(state==='run'||state==='toRun')show('#howto');},700);setTimeout(()=>hide('#howto'),5200);}
   playSong(JINGLE,190,.07,true);
   clearEnts();if(CAKE.g)CAKE.g.visible=false;setRoom(false);count=0;gifts=0;hrts=0;hud();runT=0;rowN=0;spawnAcc=0;nextGap=6;
   Object.assign(P,{lane:1,x:0,y:0,vy:0,inv:0,ph:0});
@@ -880,9 +1083,10 @@ function begin(){
   camFrom[0].copy(camera.position);camFrom[1].copy(look);
   state='toRun';tt=0;gMode='stand';show('#hud');
 }
+let howtoShown=false;
 const st=$('#start');st.disabled=false;st.textContent='Kreni ✨';st.addEventListener('click',begin);
 $('#env').addEventListener('click',()=>{
-  hide('#envOv');hide('#hb');show('#msgOv');sfx('gift');
+  hide('#envOv');hide('#hb');show('#msgOv');sfx('gift');track('envelope');
 });
 
 /* ---- the "Ne" button that runs away ---- */
@@ -890,7 +1094,7 @@ const no=$('#no'),yes=$('#yes'),btns=$('#btns');let noN=0,lastFlee=0;
 function flee(e){
   if(e){e.preventDefault();e.stopPropagation();}
   const now=performance.now();if(now-lastFlee<140)return;lastFlee=now;
-  noN++;initAudio();sfx('boing');
+  noN++;initAudio();sfx('boing');track('noTry');if(noN===1)track('noTry1');
   if(no.parentNode!==document.body){
     const r=no.getBoundingClientRect();document.body.appendChild(no);no.classList.add('run');
     no.style.left=r.left+'px';no.style.top=r.top+'px';void no.offsetWidth;
@@ -915,7 +1119,7 @@ no.addEventListener('touchstart',flee,{passive:false});
 no.addEventListener('mouseenter',flee);
 no.addEventListener('click',flee);
 yes.addEventListener('click',()=>{
-  hide('#msgOv');no.style.display='none';show('#yesOv');sfx('yay');confetti(150,false);heartConfetti(70);hearts(26);
+  track('yes');hide('#msgOv');no.style.display='none';show('#yesOv');sfx('yay');confetti(150,false);heartConfetti(70);hearts(26);
   {girl.root.updateMatrixWorld(true);const v=girl.root.localToWorld(V(0,1.3,0)).project(camera);
    const gx=(v.x+1)/2*FW,gy=(1-v.y)/2*FH,off=Math.min(FW*.3,190),fy=clamp(gy-60,FH*.3,FH*.75);
    firework(clamp(gx-off,40,FW-40),fy,250);firework(clamp(gx+off,40,FW-40),fy-30,750);}
@@ -942,7 +1146,7 @@ function update(dt){
   bulbMats.forEach((m,i)=>m.color.setHex(BULBC[i]).multiplyScalar(.55+.45*Math.sin(T*3+i*1.3)));
 
   if(state==='intro'){
-    gMode='wave';const [p,l]=camIntro();camera.position.lerp(p,.1);look.lerp(l,.1);
+    introUpd(dt);
   }else if(state==='toRun'){
     tt+=dt;const k=ease(Math.min(1,tt/1.1)),[p,l]=camRun();
     camera.position.lerpVectors(camFrom[0],p,k);look.lerpVectors(camFrom[1],l,k);
@@ -956,11 +1160,11 @@ function update(dt){
   }else if(state==='cake'){
     updCake(dt);updRoom(dt);const [p,l]=camCake();camera.position.lerp(p,.08);look.lerp(l,.08);
   }
-  poseGirl(dt);updPool(dt);updFx(dt);
+  poseGirl(dt);updPool(dt);updHearts(dt);updFx(dt);
 }
 let last=performance.now();
 function loop(now){
-  const dt=Math.min(.05,(now-last)/1000);last=now;
+  const dt=clamp((now-last)/1000,0,.05);last=Math.max(last,now);
   update(dt);
   camera.lookAt(look);
   if(shake>0){camera.position.x+=R(-1,1)*shake*.5;camera.position.y+=R(-1,1)*shake*.5;}
