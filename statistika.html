@@ -144,7 +144,7 @@ footer a{color:var(--text-secondary)}
 (()=>{
 const API='https://abacus.jasoncameron.dev';
 const Q=new URLSearchParams(location.search);
-const NS=(Q.get('ns')||'kcd1ef55f5480ab69').replace(/[^\w.-]/g,'');
+const NS=(Q.get('ns')||'k138928d3b9ccf977').replace(/[^\w.-]/g,'');
 const $=s=>document.querySelector(s);
 const fmt=n=>n==null?'–':n.toLocaleString('sr-RS');
 
@@ -258,7 +258,7 @@ async function load(){
       :'svaki put kad je dugme „Ne" pobeglo';
     renderFunnel(v);renderDaily(D,v);
     $('#err').hidden=!failed;if(failed)$('#err').textContent='Deo brojeva nije stigao ('+failed+'). Probaj „Osveži" za minut.';
-    $('#upd').textContent='Ažurirano '+new Date().toLocaleTimeString('sr-RS',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+(NS!=='kcd1ef55f5480ab69'?' · test: '+NS:'');
+    $('#upd').textContent='Ažurirano '+new Date().toLocaleTimeString('sr-RS',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+(NS!=='k138928d3b9ccf977'?' · test: '+NS:'');
   }catch(e){
     $('#err').hidden=false;$('#err').textContent='Ne mogu da učitam brojeve — proveri internet pa klikni „Osveži".';
   }finally{busy=false;$('#data').classList.remove('loading');$('#refresh').disabled=false;}
